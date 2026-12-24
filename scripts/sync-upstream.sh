@@ -111,14 +111,14 @@ check_fork() {
 }
 
 restore_assets() {
-  local version=$1 cache="$STATE/official/$1"
+  local version=$1 commit=$2 cache="$STATE/official/$1"
   if [ -n "$(git -C "$WORK" ls-files source/Sounds source/LeashFiles source/HeartUi source/RpProps)" ]; then
     die 2 "upstream now tracks files in the restored folders; the restore rules need a look"
   fi
   if [ ! -f "$cache/GrabbySlappy.dll" ] || [ ! -f "$cache/GrabbySlappy.RpProps.zip" ]; then
     rm -rf "$cache"
     mkdir -p "$cache"
-    if ! git -C "$WORK" show HEAD:latest.zip >"$cache/latest.zip" 2>/dev/null; then
+    if ! git -C "$REPO" show "$commit:latest.zip" >"$cache/latest.zip" 2>/dev/null; then
       log "downloading the official latest.zip"
       curl -fsSL --retry 3 -o "$cache/latest.zip" "https://github.com/CandyAppleUwU/SlappyGrabby/releases/download/latest/latest.zip"
     fi
@@ -254,7 +254,7 @@ main() {
     export DALAMUD_HOME="${DALAMUD_HOME%/}/"
     build_tool
     log "restoring the files the published source leaves out"
-    restore_assets "$upstream_version"
+    restore_assets "$upstream_version" "$target"
     log "building Release"
     rm -rf "$WORK/source/bin" "$WORK/source/obj"
     "$DOTNET" build "$WORK/source/GrabbySlappy.csproj" -c Release -p:EnableWindowsTargeting=true --nologo >"$STATE/build.log" 2>&1 \
@@ -289,6 +289,8 @@ main() {
     git -C "$REPO" update-ref "refs/auxslappy/before-sync" "$main_before"
     if [ "$(git -C "$REPO" symbolic-ref -q HEAD || true)" = refs/heads/main ]; then
       git -C "$REPO" reset -q --keep "$result"
+      git -C "$REPO" submodule -q sync --recursive
+      git -C "$REPO" submodule update -q --init --recursive
     else
       git -C "$REPO" update-ref refs/heads/main "$result" "$main_before"
     fi
