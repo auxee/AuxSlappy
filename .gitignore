@@ -1,0 +1,10 @@
+bin/
+obj/
+.vs/
+*.user
+source/Sounds/
+source/LeashFiles/
+source/HeartUi/
+source/RpProps/
+dev-plugin/
+AuxSlappy.zip
