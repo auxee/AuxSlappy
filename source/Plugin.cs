@@ -1622,6 +1622,7 @@ public sealed partial class Plugin : IDalamudPlugin {
             MoreArmExamples = config.MoreArmExamples;
         });
         Step("server info bar", UpdateServerInfoBar);
+        Step("event feed", UpdateEventFeed);
         Step("toys", UpdateToys, StopToys);   // (on or off: toys off with the plugin)
         Step("measured bodies", UpdateMeasured, MeasuredDrop);   // (off: let go of; before anything that asks for one)
         Step("status notes", UpdateStatusNotes, () => { CloseNoteToasts(); RemoveNoteBars(); });
