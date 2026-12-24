@@ -37,7 +37,7 @@ The published source leaves out the sound, leash, heart icon and prop files. The
 `scripts/sync-upstream.sh` keeps AuxSlappy in step with the official releases:
 
 1. Fetches `upstream` (CandyAppleUwU/SlappyGrabby) and reads its `version.txt`.
-2. Replays our commits on top of the new upstream `main` in a separate work folder. `README.md` and `.github/workflows/` keep our version. Any other conflict stops the run without pushing anything.
+2. Replays our commits on top of the new upstream `main` in a separate work folder. Where both sides changed the same lines of `README.md` or a file in `.github/workflows/`, ours wins. Any other conflict, or an upstream workflow file that would run in this repo, stops the run without moving or pushing anything.
 3. Restores the missing files from the official `latest.zip` and checks that our build has every resource the official one has.
 4. Builds Release and packages `AuxSlappy.zip`.
 5. Moves `main`, pushes it, uploads `AuxSlappy.zip` to the GitHub release `latest` and updates the AuxSlappy entry in `AuxDalamudRepo/repo.json`.

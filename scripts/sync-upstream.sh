@@ -107,7 +107,9 @@ check_fork() {
   grep -q '<AssemblyName>AuxSlappy</AssemblyName>' "$s/GrabbySlappy.csproj" || die 2 "the AuxSlappy assembly name is gone"
   grep -q '"InternalName": "AuxSlappy"' "$s/AuxSlappy.json" || die 2 "the AuxSlappy manifest is gone"
   [ -f "$s/Directory.Build.targets" ] || die 2 "the AuxSlappy branding file is gone"
-  [ ! -e "$WORK/.github/workflows/publish.yml" ] || die 2 "the upstream publish workflow came back"
+  if [ -n "$(git -C "$WORK" ls-files .github/workflows)" ]; then
+    die 2 "upstream workflows are back in the replay ($(git -C "$WORK" ls-files .github/workflows | tr '\n' ' ')); they could publish over our release, so look at them first. Nothing was moved or pushed."
+  fi
 }
 
 restore_assets() {
