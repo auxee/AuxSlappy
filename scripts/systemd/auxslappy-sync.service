@@ -1,0 +1,16 @@
+[Unit]
+Description=Keep AuxSlappy in step with the official Slappy & Grabby
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=openbot
+Group=openbot
+WorkingDirectory=/srv/projects/FFXIV plugins/AuxSlappy
+EnvironmentFile=/etc/auxslappy-sync.env
+ExecStart="/srv/projects/FFXIV plugins/AuxSlappy/scripts/sync-upstream.sh"
+TimeoutStartSec=45min
+Nice=10
+NoNewPrivileges=true
+PrivateTmp=true
