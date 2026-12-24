@@ -24,6 +24,7 @@ public sealed partial class Plugin {
     private void StartIpc() {
         // (it failing: the plugin still loads - only the other plugin can't reach it)
         try { RegisterIpc(); } catch(Exception ex) { Log.Error(ex, "IPC couldn't be registered."); }
+        try { RegisterEventsIpc(); Log.Information("[ipc] action feed ready"); } catch(Exception ex) { Log.Error(ex, "Action feed couldn't be registered."); }
     }
 
     private void RegisterIpc() {

@@ -36,6 +36,7 @@ public sealed partial class Plugin {
 
     /// <summary>(Anywhere) something that may buzz your toy - only yours count, which is worked out on the UI side.</summary>
     private void ToyHitNote(ToyHit kind, nint from, nint on, float size) {
+        EventFeedNote(kind == ToyHit.Slap ? "slap" : "dps", kind == ToyHit.Slap ? "start" : "tick", from, on);
         if(config.ToysOn && toyHits.Count < 64) toyHits.Enqueue((kind, from, on, size));
     }
 
