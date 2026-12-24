@@ -51,7 +51,7 @@ scripts/sync-upstream.sh              # full run
 
 Each step is skipped when it is already done, so a run that stopped halfway can be started again. It needs git, curl, unzip, python3, the .NET 10 SDK and the Dalamud files (`DALAMUD_HOME`). A full run needs `GITHUB_TOKEN` in the environment with write access to `auxee/AuxSlappy` and `auxee/AuxDalamudRepo`; it is never written to disk or printed. Other settings: `AUXSLAPPY_REPO` (default `auxee/AuxSlappy`), `AUXSLAPPY_FEED_DIR` (default `../AuxDalamudRepo`), `AUXSLAPPY_STATE` (default `~/.local/state/auxslappy-sync`).
 
-`scripts/systemd/` has a service and a timer that run it every 6 hours. Put the settings in `/etc/auxslappy-sync.env` (owner root, mode 600), then:
+`scripts/systemd/` has a service and a timer that run it every 6 hours. Copy `scripts/systemd/auxslappy-sync.env.example` to `/etc/auxslappy-sync.env` (owner root, mode 600) and fill it in, then:
 
 ```
 sudo cp scripts/systemd/auxslappy-sync.service scripts/systemd/auxslappy-sync.timer /etc/systemd/system/
