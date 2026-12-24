@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project Sdk="Microsoft.NET.Sdk">
 	<PropertyGroup>
-		<AssemblyName>GrabbySlappy</AssemblyName>
+		<AssemblyName>AuxSlappy</AssemblyName>
 		<Authors>CandyApple</Authors>
 		<Product>Slappy &amp; Grabby</Product>
 		<Title>Slappy &amp; Grabby</Title>
