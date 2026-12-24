@@ -74,7 +74,7 @@ keep_ours() {
 
 replay() {
   local onto=$1 file
-  if GIT_EDITOR=true git -C "$WORK" rebase "$onto" >"$STATE/rebase.log" 2>&1; then
+  if GIT_EDITOR=true git -C "$WORK" rebase --committer-date-is-author-date "$onto" >"$STATE/rebase.log" 2>&1; then
     return 0
   fi
   while in_rebase; do
